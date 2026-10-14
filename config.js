@@ -78,7 +78,7 @@ const PORTFOLIO = {
       description: "A clean task-management interface with dynamic creation, completion toggles and deletion.",
       tech: ["HTML", "CSS", "JavaScript"],
       images: ["todo-1.svg", "todo-2.svg"],
-      liveUrl: "#", githubUrl: "#", featured: false
+      liveUrl: "https://fanciful-profiterole-7641ab.netlify.app", githubUrl: "#", featured: false
     }
   ]
 };
