@@ -77,7 +77,7 @@ const PORTFOLIO = {
       title: "INTERACTIVE TO-DO APP", subtitle: "Task Management Interface", category: "JAVASCRIPT",
       description: "A clean task-management interface with dynamic creation, completion toggles and deletion.",
       tech: ["HTML", "CSS", "JavaScript"],
-      images: ["Screenshot_20261014-141806.png", "todo-2.svg"],
+      images: ["Screenshot_20261014-141806.png", "Screenshot_20261014-141806.png",""],
       liveUrl: "https://fanciful-profiterole-7641ab.netlify.app", githubUrl: "#", featured: false
     }
   ]
