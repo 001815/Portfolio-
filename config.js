@@ -36,7 +36,7 @@ const PORTFOLIO = {
       description: "A bus ticket reservation platform with authentication, agency management, trips, buses, bookings and seat selection.",
       tech: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
       images: ["bticket3.png", "bticket1.png", "bticket2.png"],
-      liveUrl: "#", githubUrl: "#", featured: true
+      liveUrl: "https://bticket05.infinityfreeapp.com/?i=1", githubUrl: "#", featured: true
     },
     {
       title: "STUDENT ENROLLMENT SYSTEM", subtitle: "Database Management & Enrollment Platform", category: "PHP / MYSQL",
