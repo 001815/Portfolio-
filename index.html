@@ -492,21 +492,30 @@
      aria-labelledby="playgroundModalTitle"
      aria-hidden="true" inert hidden>
        
-<!-- PLAYGROUND MODAL -->
-<div class="playground-modal" id="playgroundModal"
-     role="dialog" aria-modal="true"
-     aria-labelledby="playgroundModalTitle"
-     aria-hidden="true" inert>
 
-    <div class="playground-modal-backdrop" data-close-playground></div>
+<!-- PLAYGROUND MODAL -->
+<div class="playground-modal"
+     id="playgroundModal"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="playgroundModalTitle"
+     aria-hidden="true"
+     inert
+     hidden>
+
+    <div class="playground-modal-backdrop"
+         data-close-playground></div>
 
     <div class="playground-modal-panel" role="document">
+
         <div class="playground-modal-header">
             <div>
-                <small data-en="VADEN JONG · CODE LAB"
-                       data-fr="VADEN JONG · LABO DE CODE">
+                <small
+                    data-en="VADEN JONG · CODE LAB"
+                    data-fr="VADEN JONG · LABO DE CODE">
                     VADEN JONG · CODE LAB
                 </small>
+
                 <h2 id="playgroundModalTitle"
                     data-en="JavaScript Playground"
                     data-fr="Laboratoire JavaScript">
@@ -514,7 +523,8 @@
                 </h2>
             </div>
 
-            <button type="button" class="playground-close"
+            <button type="button"
+                    class="playground-close"
                     id="closePlayground"
                     aria-label="Close playground"
                     data-en="Close ✕"
@@ -524,6 +534,7 @@
         </div>
 
         <div class="playground-modal-body">
+
             <label for="playgroundChallenge"
                    data-en="Choose a challenge"
                    data-fr="Choisir un défi">
@@ -531,26 +542,36 @@
             </label>
 
             <select id="playgroundChallenge">
-                <option value="add" data-en="Challenge 1 — Add two numbers"
-                        data-fr="Défi 1 — Additionner deux nombres">
+                <option value="add"
+                    data-en="Challenge 1 — Add two numbers"
+                    data-fr="Défi 1 — Additionner deux nombres">
                     Challenge 1 — Add two numbers
                 </option>
-                <option value="reverse" data-en="Challenge 2 — Reverse a string"
-                        data-fr="Défi 2 — Inverser une chaîne">
+
+                <option value="reverse"
+                    data-en="Challenge 2 — Reverse a string"
+                    data-fr="Défi 2 — Inverser une chaîne">
                     Challenge 2 — Reverse a string
                 </option>
-                <option value="even" data-en="Challenge 3 — Check an even number"
-                        data-fr="Défi 3 — Vérifier un nombre pair">
+
+                <option value="even"
+                    data-en="Challenge 3 — Check an even number"
+                    data-fr="Défi 3 — Vérifier un nombre pair">
                     Challenge 3 — Check an even number
                 </option>
             </select>
 
             <div class="playground-challenge-info">
-                <h3 id="playgroundChallengeTitle">Challenge 1: Add two numbers</h3>
+                <h3 id="playgroundChallengeTitle">
+                    Challenge 1: Add two numbers
+                </h3>
+
                 <p id="playgroundChallengePrompt">
                     Write a function named add(a, b) that returns the sum of two numbers.
                 </p>
-                <p class="playground-example" id="playgroundExample">
+
+                <p class="playground-example"
+                   id="playgroundExample">
                     Example: add(3, 4) should return 7.
                 </p>
             </div>
@@ -568,38 +589,44 @@
                       autocomplete="off"
                       autocorrect="off"
                       aria-describedby="playgroundHint"
-                      rows="8"></textarea>
+                      rows="8"
+                      placeholder="Write your JavaScript here..."></textarea>
 
-            <p id="playgroundHint" class="playground-hint"
+            <p id="playgroundHint"
+               class="playground-hint"
                data-en="This demo checks your answer against accepted solution patterns. It does not execute entered code."
                data-fr="Cette démo compare votre réponse à des solutions reconnues. Elle n'exécute pas le code saisi.">
-                This demo checks your answer against accepted solution patterns.
-                It does not execute entered code.
+                This demo checks your answer against accepted solution patterns. It does not execute entered code.
             </p>
 
             <div class="playground-actions">
-                <button type="button" class="btn primary" id="checkPlayground"
+                <button type="button"
+                        class="btn primary"
+                        id="checkPlayground"
                         data-en="Check Answer"
-                        data-fr="Vérifier la Réponse">
+                        data-fr="Vérifier la réponse">
                     Check Answer
                 </button>
 
-                <button type="button" class="btn secondary"
+                <button type="button"
+                        class="btn secondary"
                         id="resetPlayground"
                         data-en="Reset Code"
-                        data-fr="Réinitialiser le Code">
+                        data-fr="Réinitialiser le code">
                     Reset Code
                 </button>
             </div>
 
-            <div id="playgroundResult" class="playground-result"
-                 role="status" aria-live="polite">
+            <div id="playgroundResult"
+                 class="playground-result"
+                 role="status"
+                 aria-live="polite">
                 Select a challenge to begin.
             </div>
+
         </div>
     </div>
 </div>
-<!-- END PLAYGROUND MODAL -->
         
     
     <script src="jquery-3.7.1.min.js"></script>
