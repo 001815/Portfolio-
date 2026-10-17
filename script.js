@@ -135,206 +135,238 @@ $(function () {
    INTERACTIVE CODING PLAYGROUND
    ========================== */
 (() => {
-    const modal = document.getElementById("playgroundModal");
-    const openButton = document.getElementById("openPlayground");
-    const closeButton = document.getElementById("closePlayground");
-    const challengeSelect = document.getElementById("playgroundChallenge");
-    const editor = document.getElementById("playgroundEditor");
-    const checkButton = document.getElementById("checkPlayground");
-    const resetButton = document.getElementById("resetPlayground");
-    const result = document.getElementById("playgroundResult");
-    const challengeTitle = document.getElementById("playgroundChallengeTitle");
-    const challengePrompt = document.getElementById("playgroundChallengePrompt");
-    const example = document.getElementById("playgroundExample");
+    function initPlayground() {
+        const modal = document.getElementById("playgroundModal");
+        const openButton = document.getElementById("openPlayground");
+        const closeButton = document.getElementById("closePlayground");
+        const challengeSelect = document.getElementById("playgroundChallenge");
+        const editor = document.getElementById("playgroundEditor");
+        const checkButton = document.getElementById("checkPlayground");
+        const resetButton = document.getElementById("resetPlayground");
+        const result = document.getElementById("playgroundResult");
+        const challengeTitle = document.getElementById("playgroundChallengeTitle");
+        const challengePrompt = document.getElementById("playgroundChallengePrompt");
+        const example = document.getElementById("playgroundExample");
 
-    if (
-        !modal || !openButton || !closeButton ||
-        !challengeSelect || !editor || !checkButton ||
-        !resetButton || !result || !challengeTitle ||
-        !challengePrompt || !example
-    ) {
-        return;
-    }
-
-    const challenges = {
-        add: {
-            title: {
-                en: "Challenge 1: Add two numbers",
-                fr: "Défi 1 : Additionner deux nombres"
-            },
-            prompt: {
-                en: "Write a function named add(a, b) that returns the sum of two numbers.",
-                fr: "Écrivez une fonction add(a, b) qui renvoie la somme de deux nombres."
-            },
-            example: {
-                en: "Example: add(3, 4) should return 7.",
-                fr: "Exemple : add(3, 4) doit renvoyer 7."
-            },
-            starter: "function add(a, b) {\n    // Return the sum of a and b\n}",
-            accepted: [
-                "function add(a, b) { return a + b; }",
-                "const add = (a, b) => a + b;",
-                "const add = (a, b) => { return a + b; };",
-                "const add = function(a, b) { return a + b; };"
-            ],
-            output: "add(3, 4) → 7"
-        },
-        reverse: {
-            title: {
-                en: "Challenge 2: Reverse a string",
-                fr: "Défi 2 : Inverser une chaîne"
-            },
-            prompt: {
-                en: "Write a function named reverseString(value) that returns the string in reverse order.",
-                fr: "Écrivez une fonction reverseString(value) qui renvoie la chaîne à l'envers."
-            },
-            example: {
-                en: 'Example: reverseString("hello") should return "olleh".',
-                fr: 'Exemple : reverseString("hello") doit renvoyer "olleh".'
-            },
-            starter: "function reverseString(value) {\n    // Return the reversed string\n}",
-            accepted: [
-                'function reverseString(value) { return value.split("").reverse().join(""); }',
-                "const reverseString = value => value.split('').reverse().join('');",
-                'const reverseString = (value) => value.split("").reverse().join("");'
-            ],
-            output: 'reverseString("hello") → "olleh"'
-        },
-        even: {
-            title: {
-                en: "Challenge 3: Check an even number",
-                fr: "Défi 3 : Vérifier un nombre pair"
-            },
-            prompt: {
-                en: "Write a function named isEven(number) that returns true when the number is even.",
-                fr: "Écrivez une fonction isEven(number) qui renvoie true si le nombre est pair."
-            },
-            example: {
-                en: "Example: isEven(8) should return true; isEven(5) should return false.",
-                fr: "Exemple : isEven(8) doit renvoyer true ; isEven(5) doit renvoyer false."
-            },
-            starter: "function isEven(number) {\n    // Return true if number is even\n}",
-            accepted: [
-                "function isEven(number) { return number % 2 === 0; }",
-                "const isEven = number => number % 2 === 0;",
-                "const isEven = (number) => number % 2 === 0;",
-                "const isEven = function(number) { return number % 2 === 0; };"
-            ],
-            output: "isEven(8) → true; isEven(5) → false"
+        if (
+            !modal || !openButton || !closeButton ||
+            !challengeSelect || !editor || !checkButton ||
+            !resetButton || !result || !challengeTitle ||
+            !challengePrompt || !example
+        ) {
+            console.error("Playground initialization failed: an expected HTML element is missing.");
+            return;
         }
-    };
 
-    let previousFocus = null;
+        // Prevent duplicate event listeners if initialization is repeated.
+        if (modal.dataset.playgroundInitialized === "true") return;
+        modal.dataset.playgroundInitialized = "true";
 
-    function isFrench() {
-        return document.documentElement.lang.toLowerCase().startsWith("fr");
-    }
+        const challenges = {
+            add: {
+                title: {
+                    en: "Challenge 1: Add two numbers",
+                    fr: "Défi 1 : Additionner deux nombres"
+                },
+                prompt: {
+                    en: "Write a function named add(a, b) that returns the sum of two numbers.",
+                    fr: "Écrivez une fonction add(a, b) qui renvoie la somme de deux nombres."
+                },
+                example: {
+                    en: "Example: add(3, 4) should return 7.",
+                    fr: "Exemple : add(3, 4) doit renvoyer 7."
+                },
+                starter: "function add(a, b) {\n    return a + b;\n}",
+                accepted: [
+                    "function add(a, b) { return a + b; }",
+                    "const add = (a, b) => a + b;",
+                    "const add = (a, b) => { return a + b; };",
+                    "const add = function(a, b) { return a + b; };"
+                ],
+                output: "add(3, 4) → 7"
+            },
 
-    function setText(element, translations) {
-        element.textContent = isFrench() ? translations.fr : translations.en;
-    }
+            reverse: {
+                title: {
+                    en: "Challenge 2: Reverse a string",
+                    fr: "Défi 2 : Inverser une chaîne"
+                },
+                prompt: {
+                    en: "Write reverseString(value) to return the string in reverse order.",
+                    fr: "Écrivez reverseString(value) pour renvoyer la chaîne à l'envers."
+                },
+                example: {
+                    en: 'Example: reverseString("hello") should return "olleh".',
+                    fr: 'Exemple : reverseString("hello") doit renvoyer "olleh".'
+                },
+                starter: 'function reverseString(value) {\n    return value.split("").reverse().join("");\n}',
+                accepted: [
+                    'function reverseString(value) { return value.split("").reverse().join(""); }',
+                    "const reverseString = value => value.split('').reverse().join('');",
+                    'const reverseString = (value) => value.split("").reverse().join("");'
+                ],
+                output: 'reverseString("hello") → "olleh"'
+            },
 
-    function normalizeCode(code) {
-        return code
-            .replace(/\/\*[\s\S]*?\*\//g, "")
-            .replace(/\/\/.*$/gm, "")
-            .replace(/\s+/g, "")
-            .replace(/["'`]/g, "")
-            .replace(/;+/g, "")
-            .toLowerCase();
-    }
+            even: {
+                title: {
+                    en: "Challenge 3: Check an even number",
+                    fr: "Défi 3 : Vérifier un nombre pair"
+                },
+                prompt: {
+                    en: "Write isEven(number) to return true when the number is even.",
+                    fr: "Écrivez isEven(number) pour renvoyer true si le nombre est pair."
+                },
+                example: {
+                    en: "Example: isEven(8) returns true; isEven(5) returns false.",
+                    fr: "Exemple : isEven(8) renvoie true ; isEven(5) renvoie false."
+                },
+                starter: "function isEven(number) {\n    return number % 2 === 0;\n}",
+                accepted: [
+                    "function isEven(number) { return number % 2 === 0; }",
+                    "const isEven = number => number % 2 === 0;",
+                    "const isEven = (number) => number % 2 === 0;",
+                    "const isEven = function(number) { return number % 2 === 0; };"
+                ],
+                output: "isEven(8) → true; isEven(5) → false"
+            }
+        };
 
-    function currentChallenge() {
-        return challenges[challengeSelect.value] || challenges.add;
-    }
+        let previousFocus = null;
 
-    function showResult(message, status) {
-        result.textContent = message;
-        result.classList.remove("is-success", "is-error");
-
-        if (status) {
-            result.classList.add(status);
+        function isFrench() {
+            return document.documentElement.lang
+                .toLowerCase()
+                .startsWith("fr");
         }
-    }
 
-    function loadChallenge() {
-        const challenge = currentChallenge();
-
-        setText(challengeTitle, challenge.title);
-        setText(challengePrompt, challenge.prompt);
-        setText(example, challenge.example);
-
-        editor.value = challenge.starter;
-        showResult(
-            isFrench()
-                ? "Modifiez votre code, puis vérifiez votre réponse."
-                : "Edit your code, then check your answer.",
-            ""
-        );
-    }
-
-    function openModal() {
-        previousFocus = document.activeElement;
-
-        modal.hidden = false;
-        modal.inert = false;
-        modal.setAttribute("aria-hidden", "false");
-        document.body.classList.add("playground-open");
-
-        loadChallenge();
-        closeButton.focus();
-    }
-
-    function closeModal() {
-        modal.hidden = true;
-        modal.inert = true;
-        modal.setAttribute("aria-hidden", "true");
-        document.body.classList.remove("playground-open");
-
-        if (previousFocus && typeof previousFocus.focus === "function") {
-            previousFocus.focus();
+        function translated(values) {
+            return isFrench() ? values.fr : values.en;
         }
-    }
 
-    openButton.addEventListener("click", openModal);
-    closeButton.addEventListener("click", closeModal);
-
-    modal.querySelectorAll("[data-close-playground]").forEach(element => {
-        element.addEventListener("click", closeModal);
-    });
-
-    document.addEventListener("keydown", event => {
-        if (modal.hidden) return;
-
-        if (event.key === "Escape") {
-            closeModal();
+        function normalizeCode(code) {
+            return code
+                .replace(/\/\*[\s\S]*?\*\//g, "")
+                .replace(/\/\/.*$/gm, "")
+                .replace(/\s+/g, "")
+                .replace(/["'`]/g, "")
+                .replace(/;+/g, "")
+                .toLowerCase();
         }
-    });
 
-    challengeSelect.addEventListener("change", loadChallenge);
+        function currentChallenge() {
+            return challenges[challengeSelect.value] || challenges.add;
+        }
 
-    resetButton.addEventListener("click", loadChallenge);
+        function showResult(message, status = "") {
+            result.textContent = message;
+            result.classList.remove("is-success", "is-error");
 
-    checkButton.addEventListener("click", () => {
-        const challenge = currentChallenge();
-        const submitted = normalizeCode(editor.value);
-        const accepted = challenge.accepted.map(normalizeCode);
+            if (status) result.classList.add(status);
+        }
 
-        if (accepted.includes(submitted)) {
-            showResult(
-                (isFrench() ? "Bonne réponse ! " : "Correct! ") +
-                (isFrench() ? "Résultat attendu : " : "Expected output: ") +
-                challenge.output,
-                "is-success"
-            );
-        } else {
+        function loadChallenge() {
+            const challenge = currentChallenge();
+
+            challengeTitle.textContent = translated(challenge.title);
+            challengePrompt.textContent = translated(challenge.prompt);
+            example.textContent = translated(challenge.example);
+            editor.value = challenge.starter;
+
             showResult(
                 isFrench()
-                    ? "Pas encore. Vérifiez le nom de la fonction, sa logique et sa valeur de retour."
-                    : "Not quite yet. Check the function name, its logic, and its return value.",
-                "is-error"
+                    ? "Modifiez votre code, puis vérifiez votre réponse."
+                    : "Edit your code, then check your answer."
             );
         }
-    });
+
+        function openModal() {
+            previousFocus = document.activeElement;
+
+            // Make the modal visible and interactive.
+            modal.hidden = false;
+            modal.removeAttribute("inert");
+            modal.setAttribute("aria-hidden", "false");
+            document.body.classList.add("playground-open");
+
+            loadChallenge();
+
+            requestAnimationFrame(() => closeButton.focus());
+        }
+
+        function closeModal() {
+            modal.setAttribute("aria-hidden", "true");
+            modal.setAttribute("inert", "");
+            modal.hidden = true;
+            document.body.classList.remove("playground-open");
+
+            if (previousFocus && typeof previousFocus.focus === "function") {
+                previousFocus.focus();
+            }
+        }
+
+        openButton.addEventListener("click", openModal);
+        closeButton.addEventListener("click", closeModal);
+
+        modal.querySelector(".playground-modal-backdrop")
+            ?.addEventListener("click", closeModal);
+
+        document.addEventListener("keydown", event => {
+            if (modal.hidden) return;
+
+            if (event.key === "Escape") {
+                event.preventDefault();
+                closeModal();
+            }
+        });
+
+        challengeSelect.addEventListener("change", loadChallenge);
+        resetButton.addEventListener("click", loadChallenge);
+
+        checkButton.addEventListener("click", () => {
+            const challenge = currentChallenge();
+            const submitted = normalizeCode(editor.value);
+            const accepted = challenge.accepted.map(normalizeCode);
+
+            if (accepted.includes(submitted)) {
+                showResult(
+                    (isFrench() ? "Bonne réponse ! " : "Correct! ") +
+                    (isFrench() ? "Résultat attendu : " : "Expected output: ") +
+                    challenge.output,
+                    "is-success"
+                );
+            } else {
+                showResult(
+                    isFrench()
+                        ? "Pas encore. Vérifiez le nom de la fonction, sa logique et sa valeur de retour."
+                        : "Not quite yet. Vérifiez le nom de la fonction, sa logique et sa valeur de retour.",
+                    "is-error"
+                );
+            }
+        });
+
+        // Keep challenge labels and instructions in sync with the EN/FR switcher.
+        document.querySelectorAll(".lang-btn").forEach(button => {
+            button.addEventListener("click", () => {
+                if (!modal.hidden) {
+                    const challenge = currentChallenge();
+                    challengeTitle.textContent = translated(challenge.title);
+                    challengePrompt.textContent = translated(challenge.prompt);
+                    example.textContent = translated(challenge.example);
+                }
+            });
+        });
+
+        loadChallenge();
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initPlayground, { once: true });
+    } else {
+        initPlayground();
+    }
 })();
-      
+
+
+                   
+        
