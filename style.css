@@ -2334,12 +2334,4 @@ body.playground-open {
         transition: none !important;
     }
 }
-/* Fix: make Playground controls clickable */
-#playgroundModal {
-    z-index: 999999 !important;
-    pointer-events: auto !important;
-}
 
-#playgroundModal * {
-    pointer-events: auto !important;
-}
