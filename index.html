@@ -26,6 +26,7 @@
   href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 >
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="playground.css">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -347,9 +348,9 @@
                     data-fr="Laboratoire de Défis JavaScript">
                     JavaScript Challenge Lab
                 </h3>
-                <p data-en="Choose a challenge, edit your solution, and check your answer."
-                   data-fr="Choisissez un défi, modifiez votre solution et vérifiez votre réponse.">
-                    Choose a challenge, edit your solution, and check your answer.
+                <p data-en="10 challenges with real tests, hints, a console and saved progress — your code runs right in the browser."
+                   data-fr="10 défis avec de vrais tests, des indices, une console et une progression sauvegardée — votre code s’exécute directement dans le navigateur.">
+                    10 challenges with real tests, hints, a console and saved progress — your code runs right in the browser.
                 </p>
             </div>
 
@@ -486,152 +487,14 @@
             </div>
         </div>
     </div>
-    <div class="playground-modal" id="playgroundModal"
-     role="dialog" aria-modal="true"
-     aria-labelledby="playgroundModalTitle"
-     aria-hidden="true" inert hidden>
-       
+        <!-- CODE LAB MODAL (content is built by playground.js) -->
+    <div class="playground-modal" id="playgroundModal" role="dialog" aria-modal="true" aria-labelledby="pgTitle" hidden></div>
 
-<!-- PLAYGROUND MODAL -->
-<div class="playground-modal"
-     id="playgroundModal"
-     role="dialog"
-     aria-modal="true"
-     aria-labelledby="playgroundModalTitle"
-     aria-hidden="true"
-     inert
-     hidden>
-
-    <div class="playground-modal-backdrop"
-         data-close-playground></div>
-
-    <div class="playground-modal-panel" role="document">
-
-        <div class="playground-modal-header">
-            <div>
-                <small
-                    data-en="VADEN JONG · CODE LAB"
-                    data-fr="VADEN JONG · LABO DE CODE">
-                    VADEN JONG · CODE LAB
-                </small>
-
-                <h2 id="playgroundModalTitle"
-                    data-en="JavaScript Playground"
-                    data-fr="Laboratoire JavaScript">
-                    JavaScript Playground
-                </h2>
-            </div>
-
-            <button type="button"
-                    class="playground-close"
-                    id="closePlayground"
-                    aria-label="Close playground"
-                    data-en="Close ✕"
-                    data-fr="Fermer ✕">
-                Close ✕
-            </button>
-        </div>
-
-        <div class="playground-modal-body">
-
-            <label for="playgroundChallenge"
-                   data-en="Choose a challenge"
-                   data-fr="Choisir un défi">
-                Choose a challenge
-            </label>
-
-            <select id="playgroundChallenge">
-                <option value="add"
-                    data-en="Challenge 1 — Add two numbers"
-                    data-fr="Défi 1 — Additionner deux nombres">
-                    Challenge 1 — Add two numbers
-                </option>
-
-                <option value="reverse"
-                    data-en="Challenge 2 — Reverse a string"
-                    data-fr="Défi 2 — Inverser une chaîne">
-                    Challenge 2 — Reverse a string
-                </option>
-
-                <option value="even"
-                    data-en="Challenge 3 — Check an even number"
-                    data-fr="Défi 3 — Vérifier un nombre pair">
-                    Challenge 3 — Check an even number
-                </option>
-            </select>
-
-            <div class="playground-challenge-info">
-                <h3 id="playgroundChallengeTitle">
-                    Challenge 1: Add two numbers
-                </h3>
-
-                <p id="playgroundChallengePrompt">
-                    Write a function named add(a, b) that returns the sum of two numbers.
-                </p>
-
-                <p class="playground-example"
-                   id="playgroundExample">
-                    Example: add(3, 4) should return 7.
-                </p>
-            </div>
-
-            <label for="playgroundEditor"
-                   data-en="Your solution"
-                   data-fr="Votre solution">
-                Your solution
-            </label>
-
-            <textarea id="playgroundEditor"
-                      class="playground-editor"
-                      spellcheck="false"
-                      autocapitalize="off"
-                      autocomplete="off"
-                      autocorrect="off"
-                      aria-describedby="playgroundHint"
-                      rows="8"
-                      placeholder="Write your JavaScript here..."></textarea>
-
-            <p id="playgroundHint"
-               class="playground-hint"
-               data-en="This demo checks your answer against accepted solution patterns. It does not execute entered code."
-               data-fr="Cette démo compare votre réponse à des solutions reconnues. Elle n'exécute pas le code saisi.">
-                This demo checks your answer against accepted solution patterns. It does not execute entered code.
-            </p>
-
-            <div class="playground-actions">
-                <button type="button"
-                        class="btn primary"
-                        id="checkPlayground"
-                        data-en="Check Answer"
-                        data-fr="Vérifier la réponse">
-                    Check Answer
-                </button>
-
-                <button type="button"
-                        class="btn secondary"
-                        id="resetPlayground"
-                        data-en="Reset Code"
-                        data-fr="Réinitialiser le code">
-                    Reset Code
-                </button>
-            </div>
-
-            <div id="playgroundResult"
-                 class="playground-result"
-                 role="status"
-                 aria-live="polite">
-                Select a challenge to begin.
-            </div>
-
-        </div>
-    </div>
-</div>
-        
-    
     <script src="jquery-3.7.1.min.js"></script>
     <script src="bootstrap.bundle.min.js"></script>
     <script src="config.js"></script>
     <script src="script.js"></script>
+    <script src="playground.js"></script>
 </body>
 
 </html>
