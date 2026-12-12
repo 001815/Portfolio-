@@ -6,6 +6,11 @@ const PORTFOLIO = {
   email: "tambobevaden@gmail.com",
   cv: "TAMBOBE_VADEN_JONG_CV-1.pdf",
 
+  fr: {
+    tagline: "Je crée des applications web modernes et responsives qui résolvent des problèmes concrets.",
+    about: "Étudiant en génie logiciel et développeur, je me concentre sur des applications web pratiques, des systèmes pilotés par des bases de données et des interfaces responsives et soignées. Mon stage chez SIGERIS SARL m’a permis d’acquérir une expérience concrète en développement frontend, en systèmes PHP/MySQL, en conception de bases de données, en débogage, en tests et en génération de PDF."
+  },
+
   socials: {
     github: "https://github.com/001815",
     linkedin: "https://www.linkedin.com/in/vaden-tambobe-168062431",
@@ -26,13 +31,23 @@ const PORTFOLIO = {
   experience: {
     company: "SIGERIS SARL", role: "Software Engineering Intern",
     period: "06 July – 31 August 2026",
-    description: "Worked on frontend interfaces, PHP/MySQL applications, database systems, administration dashboards, debugging, testing and technical enhancements."
+    description: "Worked on frontend interfaces, PHP/MySQL applications, database systems, administration dashboards, debugging, testing and technical enhancements.",
+    fr: {
+      role: "Stagiaire en génie logiciel",
+      period: "06 juillet – 31 août 2026",
+      description: "J’ai travaillé sur des interfaces frontend, des applications PHP/MySQL, des systèmes de bases de données, des tableaux de bord d’administration, le débogage, les tests et des améliorations techniques."
+    }
   },
 
   projects: [
     {
       title: "B-TICKET", subtitle: "Online Bus Ticket Reservation System", category: "FULL-STACK WEB APPLICATION",
       description: "A bus ticket reservation platform with authentication, agency management, trips, buses, bookings and seat selection.",
+      fr: {
+        category: "APPLICATION WEB FULL-STACK",
+        subtitle: "Système de réservation de billets de bus en ligne",
+        description: "Une plateforme de réservation de billets de bus avec authentification, gestion des agences, trajets, bus, réservations et sélection des places."
+      },
       tech: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
       images: ["bticket3.png", "bticket1.png", "bticket2.png"],
       liveUrl: "https://bticket05.infinityfreeapp.com/?i=1", githubUrl: "#", featured: true
@@ -40,6 +55,12 @@ const PORTFOLIO = {
     {
       title: "STUDENT ENROLLMENT SYSTEM", subtitle: "Database Management & Enrollment Platform", category: "PHP / MYSQL",
       description: "Student enrollment management with departments, specialties, levels, student records, profile-picture upload and printable enrollment documents.",
+      fr: {
+        title: "SYSTÈME D’INSCRIPTION DES ÉTUDIANTS",
+        category: "PHP / MYSQL",
+        subtitle: "Gestion de base de données et plateforme d’inscription",
+        description: "Gestion des inscriptions étudiantes avec départements, spécialités, niveaux, dossiers d’étudiants, téléversement de photo de profil et documents d’inscription imprimables."
+      },
       tech: ["PHP", "MySQL", "Bootstrap", "FPDF"],
       images: ["crud1.png", "crud2.png", "crud3.png"],
       liveUrl: "#", githubUrl: "#", featured: true
@@ -47,6 +68,12 @@ const PORTFOLIO = {
     {
       title: "SIGERIS MANAGEMENT DASHBOARD", subtitle: "Admin Dashboard & Management Interfaces", category: "FRONTEND / ADMIN UI",
       description: "Responsive management interfaces with authentication, DataTables, search/filtering, forms and interactive dashboard components.",
+      fr: {
+        title: "TABLEAU DE BORD DE GESTION SIGERIS",
+        category: "FRONTEND / INTERFACE ADMIN",
+        subtitle: "Tableau de bord d’administration et interfaces de gestion",
+        description: "Interfaces de gestion responsives avec authentification, DataTables, recherche et filtrage, formulaires et composants de tableau de bord interactifs."
+      },
       tech: ["HTML", "Bootstrap", "JavaScript", "jQuery"],
       images: ["sis1.png", "sis2.png", "sis3.png"],
       liveUrl: "#", githubUrl: "#", featured: true
@@ -54,6 +81,12 @@ const PORTFOLIO = {
     {
       title: "YOUTUBE UI RECREATION", subtitle: "Watch & Home Page Recreation", category: "FRONTEND",
       description: "A responsive recreation of YouTube watch and home interfaces using Bootstrap 5 and FontAwesome.",
+      fr: {
+        title: "RECRÉATION DE L’INTERFACE YOUTUBE",
+        category: "FRONTEND",
+        subtitle: "Recréation des pages d’accueil et de lecture",
+        description: "Une recréation responsive des interfaces d’accueil et de lecture de YouTube avec Bootstrap 5 et FontAwesome."
+      },
       tech: ["HTML", "Bootstrap 5", "FontAwesome"],
       images: ["you1.png", "you2.png"],
       liveUrl: "#", githubUrl: "#", featured: false
@@ -61,6 +94,12 @@ const PORTFOLIO = {
     {
       title: "DEPARTMENT & SPECIALTY MANAGER", subtitle: "Relational CRUD System", category: "PHP / MYSQL",
       description: "A CRUD system connecting departments to specialties through a dynamic relational dropdown and live database integration.",
+      fr: {
+        title: "GESTIONNAIRE DE DÉPARTEMENTS ET SPÉCIALITÉS",
+        category: "PHP / MYSQL",
+        subtitle: "Système CRUD relationnel",
+        description: "Un système CRUD reliant les départements aux spécialités grâce à une liste déroulante relationnelle dynamique et à une intégration en direct avec la base de données."
+      },
       tech: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
       images: ["dep1.png", "dep2.png"],
       liveUrl: "#", githubUrl: "#", featured: false
@@ -68,6 +107,12 @@ const PORTFOLIO = {
      {
       title: "LINKUP — WHATSAPP-LIKE MESSAGING APP", subtitle: "Real-time messaging with verified profiles", category: "NODE.JS / PRISMA",
       description: "A WhatsApp-like messaging web application built with Node.js and Prisma. It brings together core messaging features such as private chats, group conversations, media sharing, voice and video communication, status updates, and more, with an additional verification badge to help identify verified users.",
+      fr: {
+        title: "LINKUP — APPLICATION DE MESSAGERIE TYPE WHATSAPP",
+        category: "NODE.JS / PRISMA",
+        subtitle: "Messagerie en temps réel avec profils vérifiés",
+        description: "Une application web de messagerie de type WhatsApp, construite avec Node.js et Prisma. Elle réunit les fonctions essentielles de messagerie : discussions privées, conversations de groupe, partage de médias, communication vocale et vidéo, statuts et plus encore, avec un badge de vérification pour identifier les utilisateurs vérifiés."
+      },
       tech: ["Node.js", "Prisma ORM", "Real-time Messaging", "Verification Badges"],
       images: ["linkup1.png", "linkup2.png","linkup3.png"],
       liveUrl: "#", githubUrl: "#", featured: false
@@ -75,6 +120,12 @@ const PORTFOLIO = {
     {
       title: "INTERACTIVE TO-DO APP", subtitle: "Task Management Interface", category: "JAVASCRIPT",
       description: "A clean task-management interface with dynamic creation, completion toggles and deletion.",
+      fr: {
+        title: "APPLICATION TO-DO INTERACTIVE",
+        category: "JAVASCRIPT",
+        subtitle: "Interface de gestion de tâches",
+        description: "Une interface de gestion de tâches épurée avec création dynamique, bascule de l’état terminé et suppression."
+      },
       tech: ["HTML", "CSS", "JavaScript"],
       images: ["Screenshot_20261014-141800.png", "Screenshot_20261014-141806.png", "Screenshot_20261014-141815.png"],
       liveUrl: "https://fanciful-profiterole-7641ab.netlify.app", githubUrl: "#", featured: false

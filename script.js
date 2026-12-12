@@ -38,6 +38,7 @@ $(function () {
     document.querySelectorAll("main section[id]").forEach(section => sectionObserver.observe(section));
   }
 
+  const L = (o, k) => (document.documentElement.lang === "fr" && o.fr && o.fr[k]) || o[k];
   $("#tagline").text(PORTFOLIO.tagline);
   $("#aboutText").text(PORTFOLIO.about);
   $("#cv").attr("href", PORTFOLIO.cv);
@@ -78,7 +79,7 @@ $(function () {
   let mi = 0, ms = 0;
   function render() {
     const p = PORTFOLIO.projects[mi];
-    $("#mImg").attr("src", p.images[ms]); $("#mCat").text(p.category); $("#mTitle").text(p.title); $("#mDesc").text(p.description);
+    $("#mImg").attr("src", p.images[ms]); $("#mCat").text(L(p, "category")); $("#mTitle").text(L(p, "title")); $("#mDesc").text(L(p, "description"));
     $("#mTech").html(p.tech.map(t => `<span>${t}</span>`).join("")); $("#live").attr("href", p.liveUrl).attr("rel", "noopener noreferrer").prop("hidden", !p.liveUrl || p.liveUrl === "#"); $("#git").attr("href", p.githubUrl).attr("rel", "noopener noreferrer").prop("hidden", !p.githubUrl || p.githubUrl === "#");
     $("#dots").html(p.images.map((_, i) => `<i class="${i === ms ? "active" : ""}"></i>`).join(""));
   }
@@ -113,6 +114,28 @@ $(function () {
     en: { title: "TAMBOBE VADEN JONG | Software Engineer" },
     fr: { title: "TAMBOBE VADEN JONG | Ingénieur Logiciel" }
   };
+  // Re-apply the text loaded from config.js in the selected language
+  function applyDynamic() {
+    const fr = document.documentElement.lang === "fr";
+    $("#tagline").text(L(PORTFOLIO, "tagline"));
+    $("#aboutText").text(L(PORTFOLIO, "about"));
+    const e = PORTFOLIO.experience;
+    $("#expRole").text(L(e, "role"));
+    $("#expPeriod").text(L(e, "period"));
+    $("#expDescription").text(L(e, "description"));
+    PORTFOLIO.projects.forEach((p, i) => {
+      const card = $("#projectsGrid .project").eq(i);
+      card.find(".cat").text(L(p, "category"));
+      card.find("h3").text(L(p, "title"));
+      card.find(".sub").text(L(p, "subtitle"));
+      card.find(".desc").text(L(p, "description"));
+      card.find(".view").text(fr ? "VOIR LE PROJET →" : "VIEW PROJECT →");
+      $("#img" + i).attr("alt", L(p, "title"));
+    });
+    $("#projectsGrid [data-p]").attr("aria-label", fr ? "Capture précédente" : "Previous screenshot");
+    $("#projectsGrid [data-n]").attr("aria-label", fr ? "Capture suivante" : "Next screenshot");
+    if ($("#modal").hasClass("open")) render();
+  }
   function setLanguage(lang) {
     const safeLang = lang === "fr" ? "fr" : "en";
     $("[data-en][data-fr]").each(function () {
@@ -122,6 +145,7 @@ $(function () {
     $(".lang-btn").removeClass("active").attr("aria-pressed", "false");
     $(".lang-btn[data-lang='" + safeLang + "']").addClass("active").attr("aria-pressed", "true");
     $("html").attr("lang", safeLang);
+    applyDynamic();
     document.title = translations[safeLang].title;
     localStorage.setItem("portfolio-language", safeLang);
   }
@@ -339,7 +363,7 @@ $(function () {
                 showResult(
                     isFrench()
                         ? "Pas encore. Vérifiez le nom de la fonction, sa logique et sa valeur de retour."
-                        : "Not quite yet. Vérifiez le nom de la fonction, sa logique et sa valeur de retour.",
+                        : "Not quite yet. Check the function name, its logic and its return value.",
                     "is-error"
                 );
             }
