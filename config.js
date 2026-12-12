@@ -7,12 +7,11 @@ const PORTFOLIO = {
   cv: "TAMBOBE_VADEN_JONG_CV-1.pdf",
 
   socials: {
-    github: "https:/github.com/001815",
-    linkedin: "https:/www.linkin.com/in/vaden-tambobe-168062431",
+    github: "https://github.com/001815",
+    linkedin: "https://www.linkedin.com/in/vaden-tambobe-168062431",
     whatsapp: "https://wa.me/237650147030",
-    facebook: "httos:/www.facebook.com/profile.php?id=61584021176374",
-    instagram: "https:/www.instagram.com/newtaker415?dlrf=N212dGQ4cjluNnph",
-    telegram: "https:/t.me/"
+    facebook: "https://www.facebook.com/profile.php?id=61584021176374",
+    instagram: "https://www.instagram.com/newtaker415"
   },
 
   about: "Software Engineering student and developer focused on practical web applications, database-driven systems and clean responsive interfaces. My internship experience at SIGERIS SARL gave me hands-on experience in frontend development, PHP/MySQL systems, database design, debugging, testing and PDF generation.",
@@ -77,7 +76,7 @@ const PORTFOLIO = {
       title: "INTERACTIVE TO-DO APP", subtitle: "Task Management Interface", category: "JAVASCRIPT",
       description: "A clean task-management interface with dynamic creation, completion toggles and deletion.",
       tech: ["HTML", "CSS", "JavaScript"],
-      images: ["Screenshot_20261014-141806.png", "Screenshot_20261014-141806.png","Screenshot_20261014-141815.png"],
+      images: ["Screenshot_20261014-141800.png", "Screenshot_20261014-141806.png", "Screenshot_20261014-141815.png"],
       liveUrl: "https://fanciful-profiterole-7641ab.netlify.app", githubUrl: "#", featured: false
     }
   ]
