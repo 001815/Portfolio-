@@ -41,7 +41,7 @@ const PORTFOLIO = {
 
   projects: [
     {
-      title: "B-TICKET", subtitle: "Online Bus Ticket Reservation System", category: "FULL-STACK WEB APPLICATION",
+      title: "B-TICKET", type: "fullstack", subtitle: "Online Bus Ticket Reservation System", category: "FULL-STACK WEB APPLICATION",
       description: "A bus ticket reservation platform with authentication, agency management, trips, buses, bookings and seat selection.",
       fr: {
         category: "APPLICATION WEB FULL-STACK",
@@ -53,10 +53,10 @@ const PORTFOLIO = {
       liveUrl: "https://bticket05.infinityfreeapp.com/?i=1", githubUrl: "#", featured: true
     },
     {
-      title: "STUDENT ENROLLMENT SYSTEM", subtitle: "Database Management & Enrollment Platform", category: "PHP / MYSQL",
+      title: "Student Enrollment System", type: "fullstack", subtitle: "Database Management & Enrollment Platform", category: "PHP / MYSQL",
       description: "Student enrollment management with departments, specialties, levels, student records, profile-picture upload and printable enrollment documents.",
       fr: {
-        title: "SYSTÈME D’INSCRIPTION DES ÉTUDIANTS",
+        title: "Système d’inscription des étudiants",
         category: "PHP / MYSQL",
         subtitle: "Gestion de base de données et plateforme d’inscription",
         description: "Gestion des inscriptions étudiantes avec départements, spécialités, niveaux, dossiers d’étudiants, téléversement de photo de profil et documents d’inscription imprimables."
@@ -66,10 +66,10 @@ const PORTFOLIO = {
       liveUrl: "#", githubUrl: "#", featured: true
     },
     {
-      title: "SIGERIS MANAGEMENT DASHBOARD", subtitle: "Admin Dashboard & Management Interfaces", category: "FRONTEND / ADMIN UI",
+      title: "SIGERIS Management Dashboard", type: "frontend", subtitle: "Admin Dashboard & Management Interfaces", category: "FRONTEND / ADMIN UI",
       description: "Responsive management interfaces with authentication, DataTables, search/filtering, forms and interactive dashboard components.",
       fr: {
-        title: "TABLEAU DE BORD DE GESTION SIGERIS",
+        title: "Tableau de bord de gestion SIGERIS",
         category: "FRONTEND / INTERFACE ADMIN",
         subtitle: "Tableau de bord d’administration et interfaces de gestion",
         description: "Interfaces de gestion responsives avec authentification, DataTables, recherche et filtrage, formulaires et composants de tableau de bord interactifs."
@@ -79,10 +79,10 @@ const PORTFOLIO = {
       liveUrl: "#", githubUrl: "#", featured: true
     },
     {
-      title: "YOUTUBE UI RECREATION", subtitle: "Watch & Home Page Recreation", category: "FRONTEND",
+      title: "YouTube UI Recreation", type: "frontend", subtitle: "Watch & Home Page Recreation", category: "FRONTEND",
       description: "A responsive recreation of YouTube watch and home interfaces using Bootstrap 5 and FontAwesome.",
       fr: {
-        title: "RECRÉATION DE L’INTERFACE YOUTUBE",
+        title: "Recréation de l’interface YouTube",
         category: "FRONTEND",
         subtitle: "Recréation des pages d’accueil et de lecture",
         description: "Une recréation responsive des interfaces d’accueil et de lecture de YouTube avec Bootstrap 5 et FontAwesome."
@@ -92,10 +92,10 @@ const PORTFOLIO = {
       liveUrl: "#", githubUrl: "#", featured: false
     },
     {
-      title: "DEPARTMENT & SPECIALTY MANAGER", subtitle: "Relational CRUD System", category: "PHP / MYSQL",
+      title: "Department & Specialty Manager", type: "fullstack", subtitle: "Relational CRUD System", category: "PHP / MYSQL",
       description: "A CRUD system connecting departments to specialties through a dynamic relational dropdown and live database integration.",
       fr: {
-        title: "GESTIONNAIRE DE DÉPARTEMENTS ET SPÉCIALITÉS",
+        title: "Gestionnaire de départements et spécialités",
         category: "PHP / MYSQL",
         subtitle: "Système CRUD relationnel",
         description: "Un système CRUD reliant les départements aux spécialités grâce à une liste déroulante relationnelle dynamique et à une intégration en direct avec la base de données."
@@ -105,10 +105,10 @@ const PORTFOLIO = {
       liveUrl: "#", githubUrl: "#", featured: false
     },
      {
-      title: "LINKUP — WHATSAPP-LIKE MESSAGING APP", subtitle: "Real-time messaging with verified profiles", category: "NODE.JS / PRISMA",
+      title: "LinkUp — WhatsApp-like Messaging App", type: "fullstack", subtitle: "Real-time messaging with verified profiles", category: "NODE.JS / PRISMA",
       description: "A WhatsApp-like messaging web application built with Node.js and Prisma. It brings together core messaging features such as private chats, group conversations, media sharing, voice and video communication, status updates, and more, with an additional verification badge to help identify verified users.",
       fr: {
-        title: "LINKUP — APPLICATION DE MESSAGERIE TYPE WHATSAPP",
+        title: "LinkUp — Application de messagerie type WhatsApp",
         category: "NODE.JS / PRISMA",
         subtitle: "Messagerie en temps réel avec profils vérifiés",
         description: "Une application web de messagerie de type WhatsApp, construite avec Node.js et Prisma. Elle réunit les fonctions essentielles de messagerie : discussions privées, conversations de groupe, partage de médias, communication vocale et vidéo, statuts et plus encore, avec un badge de vérification pour identifier les utilisateurs vérifiés."
@@ -118,10 +118,10 @@ const PORTFOLIO = {
       liveUrl: "#", githubUrl: "#", featured: false
     },
     {
-      title: "INTERACTIVE TO-DO APP", subtitle: "Task Management Interface", category: "JAVASCRIPT",
+      title: "Interactive To-Do App", type: "frontend", subtitle: "Task Management Interface", category: "JAVASCRIPT",
       description: "A clean task-management interface with dynamic creation, completion toggles and deletion.",
       fr: {
-        title: "APPLICATION TO-DO INTERACTIVE",
+        title: "Application To-Do interactive",
         category: "JAVASCRIPT",
         subtitle: "Interface de gestion de tâches",
         description: "Une interface de gestion de tâches épurée avec création dynamique, bascule de l’état terminé et suppression."

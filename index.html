@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="playground.css">
     <link rel="stylesheet" href="services.css">
+    <link rel="stylesheet" href="projects.css">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -241,11 +242,12 @@
                     <h2 data-en="Projects that <em>show the work.</em>"
                         data-fr="Des projets qui <em>montrent mon savoir-faire.</em>">Projects that <em>show the
                             work.</em></h2>
-                    <p data-en="Every project has a real screenshot slideshow, technical summary and a live-project button."
-                        data-fr="Chaque projet présente un diaporama de captures, un résumé technique et un bouton vers la version en ligne.">
-                        Every project has a real screenshot slideshow, technical summary and a live-project button.</p>
+                    <p data-en="A selection of web applications and interfaces I have built — with screenshots, technical summaries and live demos where available."
+                        data-fr="Une sélection d’applications web et d’interfaces que j’ai réalisées — avec captures d’écran, résumés techniques et démos en ligne lorsque disponibles.">
+                        A selection of web applications and interfaces I have built — with screenshots, technical summaries and live demos where available.</p>
                 </div>
-                <div class="projects" id="projectsGrid"></div>
+                <div class="pj-filters" id="projectFilters" role="group"></div>
+                <div class="pj-grid" id="projectsGrid"></div>
             </div>
         </section>
 
@@ -327,22 +329,9 @@
         </div>
     </footer>
 
-    <div class="modal" id="modal">
-        <div class="backdrop" data-close></div>
-        <div class="window"><button class="close" data-close>×</button>
-            <div class="media"><img id="mImg"><button id="prev">‹</button><button id="next">›</button>
-                <div id="dots"></div>
-            </div>
-            <div class="mtext"><small id="mCat"></small>
-                <h2 id="mTitle"></h2>
-                <p id="mDesc"></p>
-                <div id="mTech" class="chips"></div>
-                <div class="actions"><a class="btn primary" id="live" target="_blank" data-en="VIEW LIVE PROJECT ↗"
-                        data-fr="VOIR LE PROJET EN LIGNE ↗">VIEW LIVE PROJECT ↗</a><a class="btn ghost" id="git"
-                        target="_blank" data-en="GITHUB ↗" data-fr="GITHUB ↗">GITHUB ↗</a></div>
-            </div>
-        </div>
-    </div>
+    <!-- PROJECT DETAILS MODAL (content is built by projects.js) -->
+    <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="pjmTitle" hidden></div>
+
         <!-- SERVICE DETAILS MODAL (content is built by services.js) -->
     <div class="service-modal" id="serviceModal" role="dialog" aria-modal="true" aria-labelledby="svTitle" hidden></div>
 
@@ -353,6 +342,7 @@
     <script src="bootstrap.bundle.min.js"></script>
     <script src="config.js"></script>
     <script src="services.js"></script>
+    <script src="projects.js"></script>
     <script src="script.js"></script>
     <script src="playground.js"></script>
 </body>

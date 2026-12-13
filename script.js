@@ -63,38 +63,6 @@ $(function () {
 
   $("#skillsGrid").html(PORTFOLIO.skills.map((s, i) => `<div class="skill reveal" style="transition-delay:${i * 50}ms"><div class="skilltop"><i class="${s[2]}"></i><b>${s[0]}</b><small>${s[1]}%</small></div><div class="bar"><i data-level="${s[1]}"></i></div></div>`).join(""));
 
-  let state = PORTFOLIO.projects.map(() => 0);
-  $("#projectsGrid").html(PORTFOLIO.projects.map((p, i) => `<article class="project reveal"><div class="media"><img id="img${i}" src="${p.images[0]}" alt="${p.title}"><div class="shade"></div><span class="count" id="count${i}">01 / ${String(p.images.length).padStart(2, "0")}</span><div class="arr"><button data-p="${i}" aria-label="Previous screenshot">‹</button><button data-n="${i}" aria-label="Next screenshot">›</button></div></div><div class="body"><span class="cat">${p.category}</span><h3>${p.title}</h3><p class="sub">${p.subtitle}</p><p class="desc">${p.description}</p><div class="chips">${p.tech.map(t => `<span>${t}</span>`).join("")}</div><button class="view" data-open="${i}">VIEW PROJECT →</button></div></article>`).join(""));
-
-  function change(i, d) {
-    const p = PORTFOLIO.projects[i];
-    state[i] = (state[i] + d + p.images.length) % p.images.length;
-    $("#img" + i).attr("src", p.images[state[i]]);
-    $("#count" + i).text(`${String(state[i] + 1).padStart(2, "0")} / ${String(p.images.length).padStart(2, "0")}`);
-  }
-  $(document).on("click", "[data-p]", function () { change(+$(this).data("p"), -1); });
-  $(document).on("click", "[data-n]", function () { change(+$(this).data("n"), 1); });
-  setInterval(function () { if (!document.hidden) PORTFOLIO.projects.forEach((_, i) => change(i, 1)); }, 4500);
-
-  let mi = 0, ms = 0;
-  function render() {
-    const p = PORTFOLIO.projects[mi];
-    $("#mImg").attr("src", p.images[ms]); $("#mCat").text(L(p, "category")); $("#mTitle").text(L(p, "title")); $("#mDesc").text(L(p, "description"));
-    $("#mTech").html(p.tech.map(t => `<span>${t}</span>`).join("")); $("#live").attr("href", p.liveUrl).attr("rel", "noopener noreferrer").prop("hidden", !p.liveUrl || p.liveUrl === "#"); $("#git").attr("href", p.githubUrl).attr("rel", "noopener noreferrer").prop("hidden", !p.githubUrl || p.githubUrl === "#");
-    $("#dots").html(p.images.map((_, i) => `<i class="${i === ms ? "active" : ""}"></i>`).join(""));
-  }
-  function openProject(i) { mi = i; ms = state[i]; render(); $("#modal").addClass("open"); $("body").addClass("modal-open"); }
-  function closeProject() { $("#modal").removeClass("open"); $("body").removeClass("modal-open"); }
-  $(document).on("click", "[data-open]", function () { openProject(+$(this).data("open")); });
-  $(document).on("click", "[data-close]", closeProject);
-  $("#prev").on("click", function () { ms = (ms - 1 + PORTFOLIO.projects[mi].images.length) % PORTFOLIO.projects[mi].images.length; render(); });
-  $("#next").on("click", function () { ms = (ms + 1) % PORTFOLIO.projects[mi].images.length; render(); });
-  $(document).on("keydown", function (e) { if (e.key === "Escape") closeProject(); if (!$("#modal").hasClass("open")) return; if (e.key === "ArrowLeft") $("#prev").trigger("click"); if (e.key === "ArrowRight") $("#next").trigger("click"); });
-
-  let start = 0;
-  $("#mImg").on("touchstart", function (e) { start = e.originalEvent.changedTouches[0].screenX; });
-  $("#mImg").on("touchend", function (e) { let d = e.originalEvent.changedTouches[0].screenX - start; if (Math.abs(d) > 40) d < 0 ? $("#next").trigger("click") : $("#prev").trigger("click"); });
-
   const obs = new IntersectionObserver(function (entries) { entries.forEach(function (e) { if (e.isIntersecting) { $(e.target).addClass("visible"); $(e.target).find(".bar i").each(function () { $(this).css("width", $(this).data("level") + "%"); }); obs.unobserve(e.target); } }); }, { threshold: .12 });
   $(".reveal").each(function () { obs.observe(this); });
 
