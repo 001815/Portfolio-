@@ -392,8 +392,9 @@ nav {
     animation-delay: -2s
 }
 .f6 {
-    left: 5;
-    top: 30%
+    left: 0;
+    top: 30%;
+    animation-delay: -1.5s
 }
 
 
@@ -1146,6 +1147,11 @@ a {
     .f3 {
         right: 4%;
         bottom: 3%
+    }
+
+    .f6 {
+        left: -3px;
+        top: 28%
     }
 
     .head {
